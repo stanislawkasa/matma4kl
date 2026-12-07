@@ -415,3 +415,17 @@ body,
     transition-duration: 0.01ms !important;
   }
 }
+
+.glass-econ {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.10), rgba(16, 185, 129, 0.06));
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.glass-econ-label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #fbbf24; margin-bottom: 4px; }
+.glass-econ-title { font-weight: 600; font-size: 15px; color: #fff; margin-bottom: 4px; }
+.glass-econ-text { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.82); }
+.glass-econ-source { margin-top: 6px; font-size: 10.5px; color: rgba(255,255,255,.45); }

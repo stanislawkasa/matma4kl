@@ -8,8 +8,8 @@ interface RealLifeStationProps {
   currentShot: number;
 }
 
-const SYM_LABELS = ['1', '1+x', '1+2x', '4+3x'];
-const NUM_LABELS = ['1', '7', '13', '22'];
+const SYM_LABELS = ['niskie', 'środek', 'środek', 'najwyższe'];
+const NUM_LABELS = ['niskie', 'środek', 'środek', 'najwyższe'];
 
 export function RealLifeStation({ currentShot }: RealLifeStationProps) {
   const isCheck = currentShot >= 14;
@@ -19,11 +19,11 @@ export function RealLifeStation({ currentShot }: RealLifeStationProps) {
   const mentorRef = useRef<THREE.Mesh>(null);
 
   const symTex = useMemo(
-    () => SYM_LABELS.map((t) => getLabelTexture(t, { fontSize: 40, width: 180, height: 80 })),
+    () => SYM_LABELS.map((t) => getLabelTexture(t, { fontSize: 30, width: 220, height: 80 })),
     []
   );
   const numTex = useMemo(
-    () => NUM_LABELS.map((t) => getLabelTexture(t, { color: '#34d399', fontSize: 42, width: 180, height: 80 })),
+    () => NUM_LABELS.map((t) => getLabelTexture(t, { color: '#34d399', fontSize: 30, width: 220, height: 80 })),
     []
   );
 

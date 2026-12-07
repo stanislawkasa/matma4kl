@@ -157,6 +157,15 @@ export function HudOverlay({
                     {shot.note}
                   </div>
                 )}
+
+                {shot.econ && (
+                  <div className="glass-econ">
+                    <div className="glass-econ-label">{shot.econ.label}</div>
+                    <div className="glass-econ-title">{shot.econ.title}</div>
+                    <div className="glass-econ-text">{shot.econ.text}</div>
+                    {shot.econ.source && <div className="glass-econ-source">Źródło: {shot.econ.source}</div>}
+                  </div>
+                )}
               </>
             )}
           </motion.div>

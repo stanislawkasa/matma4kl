@@ -1,0 +1,417 @@
+@import "katex/dist/katex.min.css";
+
+:root {
+  --bg-void: #05070c;
+  --glass-bg: rgba(12, 17, 28, 0.56);
+  --glass-bg-strong: rgba(14, 20, 34, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.28);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --accent-glow: rgba(16, 185, 129, 0.22);
+
+  --danger: #ef4444;
+  --danger-bright: #f87171;
+  --danger-glow: rgba(239, 68, 68, 0.22);
+
+  --gold: #f59e0b;
+  --gold-bright: #fbbf24;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #0c1322 0%, #05070c 75%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fullscreen 3D stage */
+.stage-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Cinematic HUD overlay */
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 40px 22px;
+}
+
+.hud-stage-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hud-stage-content.align-left {
+  justify-content: flex-start;
+}
+
+.hud-stage-content.align-right {
+  justify-content: flex-end;
+}
+
+.hud-stage-content.align-center {
+  justify-content: center;
+}
+
+.hud-stage-content.align-bottom {
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+}
+
+.hud-stage-content.align-bottom .glass-panel {
+  max-width: 780px;
+  padding: 16px 24px;
+}
+
+/* Glassmorphism panels (Apple / Awwwards aesthetic) */
+.glass-panel {
+  pointer-events: auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 24px 28px;
+  max-width: 470px;
+  width: 100%;
+  color: var(--text-primary);
+}
+
+.glass-panel.wide {
+  max-width: 1120px;
+  padding: 24px 30px;
+}
+
+.glass-panel.hero-glass {
+  max-width: 600px;
+  padding: 34px 38px;
+  background: rgba(10, 15, 26, 0.48);
+}
+
+.glass-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.glass-kicker.danger {
+  color: var(--danger-bright);
+}
+
+.glass-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.glass-title.hero-title {
+  font-size: clamp(44px, 5vw, 64px);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin-bottom: 14px;
+}
+
+.glass-body {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.glass-formula-box {
+  background: rgba(5, 8, 15, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 0.96em;
+  overflow-x: auto;
+}
+
+.glass-formula-box.accent {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.glass-formula-box.danger {
+  border-color: rgba(239, 68, 68, 0.38);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.glass-stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.glass-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.glass-stat.accent {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: var(--accent-glow);
+}
+
+.glass-stat.danger {
+  border-color: rgba(239, 68, 68, 0.42);
+  background: var(--danger-glow);
+}
+
+.glass-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.glass-stat-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.glass-note {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-left: 2px solid var(--accent);
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 0 10px 10px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.glass-note.danger {
+  border-left-color: var(--danger);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.sample-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-secondary);
+}
+
+/* Cheatsheet grid inside final glass panel */
+.cheatsheet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.cheatsheet-cell {
+  background: rgba(5, 8, 15, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cheatsheet-cell-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-bright);
+  margin-bottom: 6px;
+}
+
+/* Discreet bottom progress indicator */
+.progress-dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-track {
+  position: relative;
+  width: 240px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-bright);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.progress-dot.active {
+  width: 14px;
+  border-radius: 999px;
+  background: var(--accent-bright);
+}
+
+.nav-arrow-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-arrow-btn:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--accent);
+}
+
+.nav-arrow-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.progress-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 44px;
+  text-align: center;
+}
+
+/* KaTeX dark clarity */
+.katex {
+  color: var(--text-primary);
+  font-size: 1.08em;
+}
+
+.katex-display {
+  margin: 0.25em 0;
+  overflow: visible;
+}
+
+@media (max-width: 1200px) {
+  .cheatsheet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-height: 790px) {
+  .hud-layer {
+    padding: 18px 28px 14px;
+  }
+  .glass-panel {
+    padding: 20px 24px;
+  }
+  .glass-panel.hero-glass {
+    padding: 28px 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
